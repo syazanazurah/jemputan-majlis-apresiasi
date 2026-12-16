@@ -178,6 +178,7 @@ body.open .snd{display:grid}
   }
   function schedule() { while (nextT < ac.currentTime + 1.5) { playBar(nextT); nextT += BAR; } }
   function startMusic() {
+    if (ac) { ac.resume().catch(() => {}); return; }
     try {
       const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
       ac = new AC();
@@ -213,6 +214,7 @@ body.open .snd{display:grid}
   });
 
   document.getElementById('back').addEventListener('click', () => {
+    if (ac) ac.suspend().catch(() => {});
     document.body.classList.remove('open', 'opening');
     cover.hidden = false;
     window.scrollTo(0, 0);
